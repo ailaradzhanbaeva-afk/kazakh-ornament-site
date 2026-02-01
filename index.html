@@ -1,0 +1,291 @@
+﻿<!DOCTYPE html>
+
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="utf-8" />
+    <title></title>
+</head>
+<body>
+
+</body>
+</html>
+<!DOCTYPE html>
+
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="utf-8" />
+    <title></title>
+</head>
+<body>
+
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Қазақ ою-өрнектер энциклопедиясы</title>
+    <style>
+        body {
+            font-family: 'Georgia', serif;
+            background-color: #8C735F; 
+            color: #3E2F26;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        h1 { 
+            color: #fdf5e6; 
+            font-size: 2.8em;
+            margin-bottom: 10px;
+            text-align: center;
+            text-transform: uppercase;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            border-bottom: 3px double #fdf5e6;
+        }
+
+        .intro-text {
+            max-width: 1000px;
+            background: rgba(253, 245, 230, 0.9);
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            line-height: 1.6;
+            text-align: justify;
+            border-left: 5px solid #5d4037;
+            font-style: italic;
+        }
+
+        .main-layout {
+            display: flex;
+            width: 100%;
+            max-width: 1350px;
+            gap: 30px;
+            align-items: flex-start;
+        }
+
+        .map-section {
+            flex: 1.3;
+            position: relative;
+            background: #fff;
+            padding: 15px;
+            border-radius: 15px;
+            border: 8px solid #5d4037;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+        }
+
+        .map-bg { width: 100%; display: block; border-radius: 5px; opacity: 0.9; }
+        .map-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
+
+        .region-zone {
+            position: absolute;
+            cursor: pointer;
+            background: rgba(255, 255, 255, 0);
+            border-radius: 50%;
+            transition: 0.4s;
+        }
+
+        .region-zone:hover {
+            background: rgba(253, 245, 230, 0.3);
+            box-shadow: 0 0 30px rgba(255, 255, 255, 0.6);
+            transform: scale(1.05);
+        }
+
+        #zone-west  { top: 40%; left: 8%; width: 130px; height: 130px; }
+        #zone-north { top: 15%; left: 40%; width: 140px; height: 120px; }
+        #zone-east  { top: 32%; left: 72%; width: 130px; height: 130px; }
+        #zone-south { top: 62%; left: 45%; width: 140px; height: 140px; }
+
+        .info-panel {
+            flex: 1;
+            background: #fdf5e6;
+            padding: 25px;
+            border-radius: 15px;
+            border: 4px solid #5d4037;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            min-height: 600px;
+        }
+
+        .search-box {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #d2b48c;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-family: 'Georgia', serif;
+            font-size: 1em;
+            box-sizing: border-box;
+        }
+
+        .panel-header {
+            border-bottom: 2px solid #8b4513;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            text-align: center;
+        }
+
+        .mini-cards-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .mini-card {
+            background: #fff;
+            border: 1px solid #d2b48c;
+            padding: 10px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: 0.3s ease;
+            text-align: center;
+        }
+
+        .mini-card:hover { 
+            transform: translateY(-5px); 
+            border-color: #8b4513; 
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1); 
+        }
+
+        .mini-card img { width: 100%; height: 100px; object-fit: contain; border-radius: 6px; }
+        .mini-card p { margin: 8px 0 0; font-size: 1em; font-weight: bold; color: #5d4037; }
+
+        #details-view { display: none; animation: fadeIn 0.5s; }
+        #details-view h2 { color: #8b4513; text-align: center; font-size: 1.8em; }
+        #details-view img { width: 100%; max-height: 300px; object-fit: contain; margin: 15px 0; background: white; border-radius: 10px; }
+        .desc-text { line-height: 1.6; text-align: justify; font-size: 1.1em; color: #2c1e16; }
+        
+        .back-btn {
+            background: #5d4037; color: white; border: none;
+            padding: 10px 20px; cursor: pointer; border-radius: 6px; margin-bottom: 15px;
+        }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    </style>
+</head>
+<body>
+
+    <h1>Қазақ Ою-Өрнектер Әлемі</h1>
+
+    <div class="intro-text">
+        Қазақ ою-өрнектері – халықтың тұрмыс-тіршілігі, дүниетанымы, табиғатқа көзқарасы мен рухани мәдениетін бейнелейтін күрделі көркемдік жүйе. Әрбір ою-өрнек белгілі бір мағыналық жүкке ие болып, ұлттың тарихи жады мен мәдени кодын сақтайды.
+    </div>
+
+    <div class="main-layout">
+        <div class="map-section">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/3/35/Kazakhstan_location_map.svg" class="map-bg">
+            <div class="map-overlay">
+                <div id="zone-west" class="region-zone" onclick="loadRegion('west')"></div>
+                <div id="zone-north" class="region-zone" onclick="loadRegion('north')"></div>
+                <div id="zone-east" class="region-zone" onclick="loadRegion('east')"></div>
+                <div id="zone-south" class="region-zone" onclick="loadRegion('south')"></div>
+            </div>
+        </div>
+
+        <div class="info-panel">
+            <input type="text" id="searchInput" class="search-box" placeholder="Оюдың атын жазыңыз..." oninput="searchOrnek()">
+            
+            <div id="list-view">
+                <div class="panel-header">
+                    <h2 id="region-name">Аймақты таңдаңыз немесе іздеңіз</h2>
+                </div>
+                <div id="cards-container" class="mini-cards-grid"></div>
+            </div>
+
+            <div id="details-view">
+                <button class="back-btn" onclick="showList()">← Оралу</button>
+                <h2 id="det-title"></h2>
+                <img id="det-img" src="">
+                <div id="det-desc" class="desc-text"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const allOrneks = [
+            // 1. Зооморфтық
+            { n: "Қошқар мүйіз", i: "https://avatars.mds.yandex.net/i?id=ed928af6fe81e79cfff058d54619421b27d8d4f1-9182192-images-thumbs&n=13", d: "Қошқар мүйіз оюы – қазақ ою-өрнектерінің негізі болып саналады. Ол молшылықты, байлықты, күш-қуатты және өміршеңдікті білдіреді. Зерттеушілер бұл оюдың мағынасы қазақ халқының малдың өсіп-өнуін өмірдің басты шарты ретінде қабылдауымен байланысты екенін атап көрсетеді (Auelbekov, 2022)." },
+            { n: "Арқар мүйіз", i: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR6L9p8pU9YV3S8pI-kM2O8Q&s", d: "Арқар мүйіз оюы батылдықты, ерлікті және биік рухты білдіреді. Арқар – биік тауларды мекендейтін, мықты әрі төзімді жануар болғандықтан, бұл ою күштілік пен ер мінездің символы ретінде қабылданған." },
+            { n: "Түйе табан", i: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQXQAKpeqPSxVOGyH0q5EZus86Ga6sk7K-OAQ&s", d: "Түйе табан өрнегі төзімділіктің, ұзақ жолдың және сабырлылықтың белгісі ретінде танылған. Түйе көшпелі өмірде ауыр жүк көтеретін, шыдамды жануар болғандықтан, бұл өрнек өмір жолындағы қиындықтарға төтеп беру мағынасын білдіреді." },
+            { n: "Құс қанаты", i: "https://avatars.mds.yandex.net/i?id=423b376f0892555c9fec4a510212ea894513e406-8258696-images-thumbs&n=13", d: "Құс қанаты оюы еркіндік, биікке ұмтылу және рухани тазалық ұғымдарымен байланысты. Құс бейнесі қазақ дүниетанымында аспанмен, рухани әлеммен байланыстырылған. (Кузембаева, 2024)." },
+            
+            // 2. Өсімдік тектес
+            { n: "Гүл оюы", i: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6-pY_D_zWk_yVv7nN7fD6S9A&s", d: "Гүл оюы сұлулықтың, нәзіктіктің және үйлесімнің символы болып табылады. Ол көбіне әйелдердің киімінде, зергерлік және сәндік бұйымдарда қолданылған. Бұл ою әйел адамның нәзік болмысымен байланыстырылған." },
+            { n: "Жапырақ және бүршік", i: "https://avatars.mds.yandex.net/i?id=451c488babc41a711927b65f9a52cf024d16c5fa-12267805-images-thumbs&n=13", d: "Жапырақ және бүршік өрнектері жаңару, үміт және болашаққа сенім мағынасын білдіреді. Бүршік – жаңа өмірдің басталуының, өсіп-өркендеудің белгісі ретінде қабылданған (Arystanova, 2025)." },
+            
+            // 3. Геометриялық
+            { n: "Ирек", i: "https://avatars.mds.yandex.net/i?id=eb12251098f052204ae5e4bd808bfa31a0c1d41a-10230107-images-thumbs&n=13", d: "Ирек оюы – су қозғалысын, өмір ағысын, үздіксіз өзгеріс пен дамуды бейнелейді. Қазақ дүниетанымында су тіршіліктің бастауы, тазалық пен өмірдің символы болып саналған." },
+            { n: "Сынық сызық", i: "https://avatars.mds.yandex.net/i?id=9cbd8dbba703d0e8cd28378526cfbf42e2cd4a92-5220659-images-thumbs&n=13", d: "Сынық сызық өрнегі өмір жолының күрделілігін, адамның тағдырындағы бұрылыстар мен сынақтарды бейнелейді. Ол кейде таулы жер бедерін, кейде өмірдегі кедергілерді символдық түрде көрсетеді." },
+            { n: "Шеңбер", i: "https://avatars.mds.yandex.net/i?id=aff79d70bbafcb47a0ebc5c7f2dd293b92ac42f1-5716853-images-thumbs&n=13", d: "Шеңбер оюы тұтастықты, мәңгілікті және өмірдің үздіксіз айналымын білдіреді. Қазақ мәдениетінде шеңбер көбінесе қорғаныштық мәнге ие болып, киім-кешек пен әшекейлерде қолданылған." },
+            { n: "Төртбұрыш", i: "https://aigak.kz/wp-content/uploads/2017/05/20170503162829_54108.jpg", d: "Төртбұрыш өрнегі тұрақтылықтың, беріктіктің және тепе-теңдіктің белгісі ретінде қабылданады. Ол дүниенің төрт бұрышын, кеңістіктің реттелген құрылымын білдіреді." },
+            { n: "Ромб", i: "https://avatars.mds.yandex.net/i?id=997329149c61e115b0aaea92e5c822741582d88e-15055709-images-thumbs&n=13", d: "Ромб оюы өсіп-өркендеуді, құнарлылықты және молшылықты білдіреді. Зерттеулерде ромб бейнесі жердің, егіннің және өмірдің жалғастығының символы ретінде қарастырылады (Yussupova et al., 2017)." },
+            
+            // 4. Ғарыштық
+            { n: "Күн", i: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR6_S8R_p_m3P_m-t9V7Y&s", d: "Күн оюы – жарықтың, өмірдің, жылулық пен қуаттың белгісі. Қазақ халқы күнді тіршіліктің бастауы деп таныған. Күн бейнесі арқылы өмірдің мәңгілік қозғалысы бейнеленеді (Khazbulatov & Ibragimov, 2021)." },
+            { n: "Ай", i: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ_U9z-K_P_S9A_m-t9V7Y&s", d: "Ай бейнесі уақыттың өтуін, табиғи ырғақты және түнгі тыныштықты білдіреді. Қазақ халқы айдың толуы мен кемуіне қарап шаруашылық жұмыстарын жоспарлаған." },
+            { n: "Жұлдыз", i: "https://avatars.mds.yandex.net/i?id=b5045e5d7892c91d4425d862161a0765eb3820a8-8216803-images-thumbs&n=13", d: "Жұлдыз өрнегі бағыт-бағдар, жол көрсету және үміт ұғымдарымен байланысты. Жұлдыз бейнесі халық санасында қорғаушы әрі бағыттаушы мәнге ие болған (Niyetbayeva, 2021)." },
+            
+            // 5. Символдық
+            { n: "Тұмарша", i: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS_X_S8R_p_m3P_m-t9V7Y&s", d: "Тұмарша оюы қорғау, жаман күштерден сақтау, көз тиюден қорғау мағынасын білдіреді. Бұл өрнек адамның амандығын қамтамасыз ететін сакралды белгі ретінде қабылданған (Bolysbaev et al., 2020)." },
+            { n: "Балта", i: "https://avatars.mds.yandex.net/i?id=cdc7c525e07805edad4b8f83af4d42c7ab52a2a1-5234460-images-thumbs&n=13", d: "Балта өрнегі күштің, ерліктің және батырлықтың символы болып саналады. Бұл өрнек арқылы батырлық, жауынгерлік рух және қорғану идеясы бейнеленген." },
+            { n: "Тарақ", i: "https://avatars.mds.yandex.net/i?id=6a85df4f5bffdfb8304c33fc2630b9ac6912c9de-5233564-images-thumbs&n=13", d: "Тарақ өрнегі тазалықтың, тәртіптің және үйлесімділіктің белгісі ретінде қабылданады. Ол адам өміріндегі тәртіп пен ұқыптылықты, отбасы мәдениетін бейнелейді." }
+        ];
+
+        const regions = {
+            west: { name: "Батыс Қазақстан", list: ["Қошқар мүйіз", "Түйе табан", "Ирек", "Балта"] },
+            north: { name: "Солтүстік Қазақстан", list: ["Жұлдыз", "Ирек", "Төртбұрыш", "Сынық сызық"] },
+            east: { name: "Шығыс Қазақстан", list: ["Құс қанаты", "Шеңбер", "Ромб", "Ай"] },
+            south: { name: "Оңтүстік Қазақстан", list: ["Жапырақ және бүршік", "Тарақ", "Гүл оюы", "Күн", "Тұмарша"] }
+        };
+
+        function loadRegion(id) {
+            const region = regions[id];
+            document.getElementById('region-name').innerText = region.name;
+            const filtered = allOrneks.filter(o => region.list.includes(o.n));
+            renderCards(filtered);
+            showList();
+        }
+
+        function searchOrnek() {
+            const query = document.getElementById('searchInput').value.toLowerCase();
+            if(query.length > 0) {
+                document.getElementById('region-name').innerText = "Іздеу нәтижесі...";
+                const result = allOrneks.filter(o => o.n.toLowerCase().includes(query));
+                renderCards(result);
+                showList();
+            } else {
+                document.getElementById('cards-container').innerHTML = '';
+                document.getElementById('region-name').innerText = "Аймақты таңдаңыз немесе іздеңіз";
+            }
+        }
+
+        function renderCards(list) {
+            const container = document.getElementById('cards-container');
+            container.innerHTML = '';
+            list.forEach(item => {
+                const card = document.createElement('div');
+                card.className = 'mini-card';
+                card.innerHTML = `<img src="${item.i}"><p>${item.n}</p>`;
+                card.onclick = () => showDetails(item);
+                container.appendChild(card);
+            });
+        }
+
+        function showDetails(item) {
+            document.getElementById('list-view').style.display = 'none';
+            document.getElementById('details-view').style.display = 'block';
+            document.getElementById('det-title').innerText = item.n;
+            document.getElementById('det-img').src = item.i;
+            document.getElementById('det-desc').innerText = item.d;
+        }
+
+        function showList() {
+            document.getElementById('list-view').style.display = 'block';
+            document.getElementById('details-view').style.display = 'none';
+        }
+    </script>
+</body>
+</html>
